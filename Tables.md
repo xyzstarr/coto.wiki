@@ -71,6 +71,7 @@ This table stores various data related to TMH 18 Road Asset Data Electronic Exch
 
 
 -- Table 1: General Data File Format
+```sql
 CREATE TABLE general_data_file_format (
 id INT PRIMARY KEY,
 file_format TEXT,
@@ -80,7 +81,7 @@ field_delimiter TEXT,
 null_field TEXT,
 header_required TEXT
 );
-
+```
 -- Table Description: General Data File Format
 
 
@@ -222,12 +223,13 @@ surface_condition TEXT
 | surface_condition | TEXT      | Surface condition of concrete |
 
 -- Table 9: Block Visual Condition Summary
+```sql
 CREATE TABLE block_visual_condition (
 id INT PRIMARY KEY,
 condition_summary TEXT,
 surface_condition TEXT
 );
-
+```
 -- Table Description: Block Visual Condition Summary
 
 
@@ -238,12 +240,13 @@ surface_condition TEXT
 | surface_condition | TEXT      | Surface condition of block |
 
 -- Table 10: Unsurfaced Visual Condition Summary
+```sql
 CREATE TABLE unsurfaced_visual_condition (
 id INT PRIMARY KEY,
 condition_summary TEXT,
 surface_condition TEXT
 );
-
+```
 -- Table Description: Unsurfaced Visual Condition Summary
 
 
@@ -254,13 +257,14 @@ surface_condition TEXT
 | surface_condition | TEXT      | Surface condition of unsurfaced |
 
 -- Table 11: Combined Instrument Data
+```sql
 CREATE TABLE combined_instrument_data (
 id INT PRIMARY KEY,
 riding_quality INT,
 rutting_data INT,
 texture_depth INT
 );
-
+```
 -- Table Description: Combined Instrument Data
 
 
@@ -272,11 +276,12 @@ texture_depth INT
 | texture_depth  | INT       | Texture depth data  |
 
 -- Table 12: Falling Weight Deflectometer F25
+```sql
 CREATE TABLE f25_falling_weight_deflectometer (
 id INT PRIMARY KEY,
 f25_data TEXT
 );
-
+```
 -- Table Description: Falling Weight Deflectometer F25
 
 
@@ -286,6 +291,7 @@ f25_data TEXT
 | f25_data    | TEXT      | Data from Falling Weight Deflectometer F25 |
 
 -- Table 13: DataFile
+```sql
 CREATE TABLE DataFile (
 RoadId VARCHAR(50) NOT NULL,
 LaneCode VARCHAR(5),
@@ -294,7 +300,7 @@ EndKM DECIMAL(6,3),
 DateOfSurvey DATETIME NOT NULL,
 FOREIGN KEY (RoadId) REFERENCES Network(RoadId)
 );
-
+```
 -- Table Description: DataFile
 
 
@@ -365,12 +371,13 @@ PRIMARY KEY (Year, Month, Day, Hour, Minutes, Seconds)
 | Seconds     | INT       | The seconds when the file was generated               |
 
 -- Table 16: FileExtensions
+```sql
 CREATE TABLE FileExtensions (
 DataType VARCHAR(50) NOT NULL,
 FileExtension VARCHAR(10) NOT NULL,
 PRIMARY KEY (DataType)
 );
-
+```
 -- Table Description: FileExtensions
 
 
@@ -380,6 +387,7 @@ PRIMARY KEY (DataType)
 | FileExtension | VARCHAR(10) | The dedicated file extension for the data type |
 
 -- Table 17: Network
+```sql
 CREATE TABLE Network (
 RoadId VARCHAR(50) PRIMARY KEY,
 AuthorityId VARCHAR(5),
@@ -390,7 +398,7 @@ EndKM DECIMAL(6,3),
 StartDate DATE,
 EndDate DATE
 );
-
+```
 -- Table Description: Network
 
 
@@ -406,11 +414,12 @@ EndDate DATE
 | EndDate       | DATE         | End date of the road segment            |
 
 -- Table 18: Authority
+```sql
 CREATE TABLE Authority (
 AuthorityId VARCHAR(5) PRIMARY KEY,
 Description TEXT
 );
-
+```
 -- Table Description: Authority
 
 
@@ -422,6 +431,7 @@ Description TEXT
 
 
 -- Table 19: SurveyData
+```sql
 CREATE TABLE SurveyData (
 SurveyId INT PRIMARY KEY,
 SurveyName VARCHAR(100),
@@ -433,7 +443,7 @@ FOREIGN KEY (AuthorityId) REFERENCES Authority(AuthorityId),
 FOREIGN KEY (RoadId) REFERENCES Network(RoadId),
 FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 );
-
+```
 -- Table Description: SurveyData
 
 
@@ -447,13 +457,14 @@ FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 | DataFileId     | INT          | Foreign key referencing DataFile table |
 
 -- Table 20: User
+```sql
 CREATE TABLE User (
 UserId INT PRIMARY KEY,
 Username VARCHAR(50) UNIQUE,
 Password VARCHAR(100),
 Role VARCHAR(20)
 );
-
+```
 -- Table Description: User
 
 
@@ -465,6 +476,7 @@ Role VARCHAR(20)
 | Role        | VARCHAR(20)  | Role of the user (e.g., admin, regular user) |
 
 -- Table 21: Survey123Data
+```sql
 CREATE TABLE Survey123Data (
 SurveyId INT PRIMARY KEY,
 SurveyName VARCHAR(100),
@@ -476,7 +488,7 @@ FOREIGN KEY (AuthorityId) REFERENCES Authority(AuthorityId),
 FOREIGN KEY (RoadId) REFERENCES Network(RoadId),
 FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 );
-
+```
 -- Table Description: Survey123Data
 
 
@@ -491,6 +503,7 @@ FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 
 
 -- Table 22: Survey123Form
+```sql
 CREATE TABLE Survey123Form (
 FormId INT PRIMARY KEY,
 FormName VARCHAR(100),
@@ -500,7 +513,7 @@ RoadId VARCHAR(50),
 FOREIGN KEY (AuthorityId) REFERENCES Authority(AuthorityId),
 FOREIGN KEY (RoadId) REFERENCES Network(RoadId)
 );
-
+```
 -- Table Description: Survey123Form
 
 
@@ -513,12 +526,13 @@ FOREIGN KEY (RoadId) REFERENCES Network(RoadId)
 | RoadId      | VARCHAR(50)  | Unique identifier for the road           |
 
 -- Table 23: Report
+```sql
 CREATE TABLE Report (
 ReportId INT PRIMARY KEY,
 ReportName VARCHAR(100),
 Description TEXT
 );
-
+```
 -- Table Description: Report
 
 
@@ -529,6 +543,7 @@ Description TEXT
 | Description | TEXT         | Description of the report        |
 
 -- Table 24: ReportData
+```sql
 CREATE TABLE ReportData (
 ReportDataId INT PRIMARY KEY,
 ReportId INT,
@@ -539,7 +554,7 @@ FOREIGN KEY (ReportId) REFERENCES Report(ReportId),
 FOREIGN KEY (SurveyId) REFERENCES SurveyData(SurveyId),
 FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 );
-
+```
 -- Table Description: ReportData
 
 
@@ -553,6 +568,7 @@ FOREIGN KEY (DataFileId) REFERENCES DataFile(Id)
 
 
 -- Table 25: AuditTrail
+```sql
 CREATE TABLE AuditTrail (
 AuditId INT PRIMARY KEY,
 UserId INT,
@@ -560,7 +576,7 @@ Action VARCHAR(100),
 Timestamp DATETIME,
 FOREIGN KEY (UserId) REFERENCES User(UserId)
 );
-
+```
 -- Table Description: AuditTrail
 
 
@@ -572,6 +588,7 @@ FOREIGN KEY (UserId) REFERENCES User(UserId)
 | Timestamp   | DATETIME     | Date and time of the action                 |
 
 -- Table 26: UserRole
+```sql
 CREATE TABLE UserRole (
 UserRoleId INT PRIMARY KEY,
 UserId INT,
@@ -579,7 +596,7 @@ RoleId INT,
 FOREIGN KEY (UserId) REFERENCES User(UserId),
 FOREIGN KEY (RoleId) REFERENCES Role(RoleId)
 );
-
+```
 -- Table Description: UserRole
 
 
@@ -590,11 +607,12 @@ FOREIGN KEY (RoleId) REFERENCES Role(RoleId)
 | RoleId      | INT       | Foreign key referencing Role table             |
 
 -- Table 27: Role
+```sql
 CREATE TABLE Role (
 RoleId INT PRIMARY KEY,
 RoleName VARCHAR(50)
 );
-
+```
 -- Table Description: Role
 
 
@@ -604,12 +622,13 @@ RoleName VARCHAR(50)
 | RoleName    | VARCHAR(50) | Name of the role               |
 
 -- Table 28: BackupLog
+```sql
 CREATE TABLE BackupLog (
 BackupId INT PRIMARY KEY,
 BackupDate DATETIME,
 FilePath VARCHAR(255)
 );
-
+```
 -- Table Description: BackupLog
 
 
@@ -621,6 +640,7 @@ FilePath VARCHAR(255)
 
 
 -- Table 29: SurveyFileLink
+```sql
 CREATE TABLE SurveyFileLink (
 SurveyId INT,
 FileId INT,
@@ -628,7 +648,7 @@ FOREIGN KEY (SurveyId) REFERENCES SurveyData(SurveyId),
 FOREIGN KEY (FileId) REFERENCES DataFile(Id),
 PRIMARY KEY (SurveyId, FileId)
 );
-
+```sql
 -- Table Description: SurveyFileLink
 
 
@@ -638,12 +658,13 @@ PRIMARY KEY (SurveyId, FileId)
 | FileId      | INT       | Foreign key referencing DataFile table   |
 
 -- Table 30: RoadGeometryFile
+```sql
 CREATE TABLE RoadGeometryFile (
 RoadId VARCHAR(50) PRIMARY KEY,
 GMLData TEXT,
 XSDData TEXT
 );
-
+```
 -- Table Description: RoadGeometryFile
 
 
@@ -654,12 +675,13 @@ XSDData TEXT
 | XSDData     | TEXT        | XSD schema definition for GML data  |
 
 -- Table 31: BlockVisualConditionFile
+```sql
 CREATE TABLE BlockVisualConditionFile (
 FileId INT PRIMARY KEY,
 ConditionSummary TEXT,
 SurfaceCondition TEXT
 );
-
+```
 -- Table Description: BlockVisualConditionFile
 
 
@@ -670,13 +692,14 @@ SurfaceCondition TEXT
 | SurfaceCondition | TEXT      | Condition of the block surface                        |
 
 -- Table 32: CombinedInstrumentDataFile
+```sql
 CREATE TABLE CombinedInstrumentDataFile (
 FileId INT PRIMARY KEY,
 RidingQuality INT,
 RuttingData INT,
 TextureDepth INT
 );
-
+```
 -- Table Description: CombinedInstrumentDataFile
 
 
@@ -689,11 +712,12 @@ TextureDepth INT
 
 
 -- Table 33: FallingWeightDeflectometerFile
+```sql
 CREATE TABLE FallingWeightDeflectometerFile (
 FileId INT PRIMARY KEY,
 F25Data TEXT
 );
-
+```
 -- Table Description: FallingWeightDeflectometerFile
 
 
@@ -703,12 +727,13 @@ F25Data TEXT
 | F25Data     | TEXT      | Data collected from Falling Weight Deflectometer (F25) instrument |
 
 -- Table 34: FlexiblePavementVisualConditionFile
+```sql
 CREATE TABLE FlexiblePavementVisualConditionFile (
 FileId INT PRIMARY KEY,
 ConditionSummary TEXT,
 SurfaceCondition TEXT
 );
-
+```
 -- Table Description: FlexiblePavementVisualConditionFile
 
 
@@ -719,12 +744,13 @@ SurfaceCondition TEXT
 | SurfaceCondition | TEXT      | Condition of the flexible pavement surface                        |
 
 -- Table 35: ConcreteVisualConditionFile
+```sql
 CREATE TABLE ConcreteVisualConditionFile (
 FileId INT PRIMARY KEY,
 ConditionSummary TEXT,
 SurfaceCondition TEXT
 );
-
+```
 -- Table Description: ConcreteVisualConditionFile
 
 
@@ -735,12 +761,13 @@ SurfaceCondition TEXT
 | SurfaceCondition | TEXT      | Condition of the concrete surface                        |
 
 -- Table 36: UnsurfacedVisualConditionFile
+```sql
 CREATE TABLE UnsurfacedVisualConditionFile (
 FileId INT PRIMARY KEY,
 ConditionSummary TEXT,
 SurfaceCondition TEXT
 );
-
+```
 -- Table Description: UnsurfacedVisualConditionFile
 
 
@@ -752,6 +779,7 @@ SurfaceCondition TEXT
 
 
 -- Table 37: NetworkDefinitionFile
+```sql
 CREATE TABLE NetworkDefinitionFile (
 FileId INT PRIMARY KEY,
 AuthorityId VARCHAR(5),
@@ -765,7 +793,7 @@ EndDate DATETIME,
 FOREIGN KEY (AuthorityId) REFERENCES Authority(AuthorityId),
 FOREIGN KEY (RoadId) REFERENCES Network(RoadId)
 );
-
+```
 -- Table Description: NetworkDefinitionFile
 
 
@@ -782,12 +810,13 @@ FOREIGN KEY (RoadId) REFERENCES Network(RoadId)
 | EndDate       | DATETIME     | End date of the route definition                  |
 
 -- Table 38: Authority
+```sql
 CREATE TABLE Authority (
 AuthorityId VARCHAR(5) PRIMARY KEY,
 AuthorityName VARCHAR(100),
 UNIQUE(AuthorityName)
 );
-
+```
 -- Table Description: Authority
 
 
@@ -797,6 +826,7 @@ UNIQUE(AuthorityName)
 | AuthorityName | VARCHAR(100) | Name of the authority               |
 
 -- Table 39: Network
+```sql
 CREATE TABLE Network (
 RoadId VARCHAR(50) PRIMARY KEY,
 RoadName VARCHAR(100),
@@ -805,7 +835,7 @@ Direction VARCHAR(10),
 RISFSAClass VARCHAR(20),
 SurfaceType VARCHAR(50)
 );
-
+```
 -- Table Description: Network
 
 
@@ -820,6 +850,7 @@ SurfaceType VARCHAR(50)
 
 
 -- Table 43: UserPreferences
+```sql
 CREATE TABLE UserPreferences (
 UserId INT,
 PreferenceName VARCHAR(100),
@@ -827,7 +858,7 @@ PreferenceValue TEXT,
 FOREIGN KEY (UserId) REFERENCES UserData(UserId),
 PRIMARY KEY (UserId, PreferenceName)
 );
-
+```
 -- Table Description: UserPreferences
 
 
@@ -838,6 +869,7 @@ PRIMARY KEY (UserId, PreferenceName)
 | PreferenceValue | TEXT         | Value of the user preference           |
 
 -- Table 44: Report
+```sql
 CREATE TABLE Report (
 ReportId INT PRIMARY KEY,
 ReportName VARCHAR(100),
@@ -846,7 +878,7 @@ CreationDate DATE,
 CreatorId INT,
 FOREIGN KEY (CreatorId) REFERENCES UserData(UserId)
 );
-
+```
 -- Table Description: Report
 
 
@@ -859,6 +891,7 @@ FOREIGN KEY (CreatorId) REFERENCES UserData(UserId)
 | CreatorId         | INT          | Foreign key referencing UserData table |
 
 -- Table 45: ReportAccess
+```sql
 CREATE TABLE ReportAccess (
 ReportId INT,
 UserId INT,
@@ -867,7 +900,7 @@ FOREIGN KEY (ReportId) REFERENCES Report(ReportId),
 FOREIGN KEY (UserId) REFERENCES UserData(UserId),
 PRIMARY KEY (ReportId, UserId)
 );
-
+```
 -- Table Description: ReportAccess
 
 
